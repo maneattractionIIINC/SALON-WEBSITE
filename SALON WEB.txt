@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Radiance Studio | Beauty & Hair Salon</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0f0f10;
+      --bg-soft: #18181b;
+      --accent: #ec4899;
+      --accent-soft: rgba(236, 72, 153, 0.18);
+      --accent-alt: #38bdf8;
+      --text: #f9fafb;
+      --muted: #9ca3af;
+      --radius-xl: 24px;
+      --transition: all 0.25s ease;
+      --shadow-soft: 0 16px 40px rgba(0,0,0,0.4);
+      --max-width: 1200px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+      border-radius: 18px;
+    }
+
+    /* Layout */
+    .page {
+      min-height: 100vh;
+      color: var(--text);
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(18px);
+      background: radial-gradient(circle at top left, rgba(236,72,153,0.08), transparent) 
+                  ,rgba(10,10,11,0.96);
+      border-bottom: 1px solid rgba(148,163,253,0.06);
+    }
+
+    .nav {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 13px;
+    }
+
+    .logo span.icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-alt));
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      color: #020817;
+      box-shadow: 0 0 18px rgba(236,72,153,0.6);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-bottom: 3px;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(to right, var(--accent), var(--accent-alt));
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      border: 1px solid rgba(236,72,153,0.4);
+      background: radial-gradient(circle at top, var(--accent-soft), transparent);
+      color: var(--accent);
+      gap: 6px;
+      transition: var(--transition);
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.35);
+    }
+
+    .btn span.chevron {
+      font-size: 14px;
+      transform: translateY(1px);
+    }
+
+    .btn:hover {
+      background: linear-gradient(135deg, var(--accent), var(--accent-alt));
+      color: #020817;
+      border-color: transparent;
+      transform: translateY(-2px);
+      box-shadow: 0 14px 35px rgba(0,0,0,0.5);
+    }
+
+    /* Hero */
+    .hero {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 40px 20px 40px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.7fr) minmax(260px, 1.3fr);
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 10px;
+      color: var(--accent-alt);
+      background-color: rgba(15,23,42,0.9);
+      border: 1px solid rgba(56,189,248,0.3);
+      margin-bottom: 12px;
+    }
+
+    .hero-label span.dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent-alt);
+      box-shadow: 0 0 8px var(--accent-alt);
+    }
+
+    .hero h1 {
+      font-size: clamp(30px, 4.1vw, 46px);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--accent), var(--accent-alt));
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 440px;
+      margin-bottom: 18px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .btn-outline {
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,253,0.5);
+      font-size: 11px;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      background: transparent;
+      transition: var(--transition);
+    }
+
+    .btn-outline:hover {
+      color: var(--accent-alt);
+      border-color: var(--accent-alt);
+      transform: translateY(-1px);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 9px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .hero-meta span strong {
+      color: var(--accent);
+      font-weight: 500;
+      margin-right: 2px;
+    }
+
+    .hero-right {
+      position: relative;
+    }
+
+    .hero-card {
+      background: radial-gradient(circle at top, var(--accent-soft), transparent),
+                  var(--bg-soft);
+      padding: 16px;
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(148,163,253,0.18);
+      display: grid;
+      gap: 12px;
+    }
+
+    .hero-card-headline {
+      font-size: 12px;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .hero-card-sub {
+      font-size: 9px;
+      color: var(--muted);
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      font-size: 9px;
+      margin-top: 6px;
+    }
+
+    .pill {
+      padding: 6px 7px;
+      border-radius: 14px;
+      background-color: rgba(15,23,42,0.98);
+      border: 1px solid rgba(148,163,253,0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .pill span.label {
+      color: var(--muted);
+      font-size: 8px;
+    }
+
+    .pill span.value {
+      font-size: 10px;
+      color: var(--accent-alt);
+      font-weight: 500;
+    }
+
+    .availability {
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 9px;
+      color: var(--accent-alt);
+    }
+
+    .availability span.dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 10px #22c55e;
+    }
+
+    .floating-badge {
+      position: absolute;
+      right: 8px;
+      top: -10px;
+      background: #020817;
+      border-radius: 16px;
+      padding: 6px 10px;
+      font-size: 8px;
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.7);
+      border: 1px solid rgba(236,72,153,0.4);
+    }
+
+    .floating-badge span.stars {
+      color: #facc15;
+      font-size: 10px;
+    }
+
+    /* Sections wrapper */
+    section {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 24px 20px 10px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .section-subtitle {
+      font-size: 10px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    /* Services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .service-card {
+      padding: 10px;
+      border-radius: 16px;
+      background-color: var(--bg-soft);
+      border: 1px solid rgba(75,85,99,0.8);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.45);
+      font-size: 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.7);
+      background: radial-gradient(circle at top, var(--accent-soft), transparent),
+                  var(--bg-soft);
+    }
+
+    .service-title {
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .service-time {
+      color: var(--accent-alt);
+      font-size: 8px;
+    }
+
+    .service-price {
+      margin-top: 4px;
+      font-size: 10px;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0,1fr));
+      gap: 8px;
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+      background: #111827;
+      height: 90px;
+    }
+
+    .gallery-item span.tag {
+      position: absolute;
+      bottom: 6px;
+      left: 6px;
+      font-size: 8px;
+      padding: 3px 6px;
+      border-radius: 999px;
+      background-color: rgba(0,0,0,0.75);
+      color: var(--accent);
+      border: 1px solid rgba(236,72,153,0.6);
+    }
+
+    .gallery-item::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at top, rgba(236,72,153,0.16), transparent),
+        radial-gradient(circle at bottom, rgba(56,189,248,0.14), transparent);
+      opacity: 0.4;
+      mix-blend-mode: screen;
+    }
+
+    /* Booking */
+    .booking-wrapper {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(260px, 1.2fr);
+      gap: 18px;
+      align-items: flex-start;
+    }
+
+    form {
+      display: grid;
+      gap: 8px;
+      font-size: 9px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 2px;
+      color: var(--muted);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 7px 9px;
+      border-radius: 12px;
+      border: 1px solid rgba(75,85,99,0.9);
+      background-color: #020817;
+      color: var(--text);
+      font-size: 9px;
+      outline: none;
+      transition: var(--transition);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(236,72,153,0.35);
+    }
+
+    textarea {
+      min-height: 60px;
+      resize: vertical;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 8px;
+    }
+
+    .submit-btn {
+      margin-top: 4px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, var(--accent), var(--accent-alt));
+      color: #020817;
+      font-size: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 14px 32px rgba(0,0,0,0.7);
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      justify-content: center;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 45px rgba(0,0,0,0.85);
+    }
+
+    .submit-btn span.icon {
+      font-size: 14px;
+    }
+
+    .booking-note {
+      font-size: 8px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .info-card {
+      padding: 12px;
+      border-radius: 18px;
+      background-color: var(--bg-soft);
+      border: 1px solid rgba(75,85,99,0.9);
+      box-shadow: 0 14px 34px rgba(0,0,0,0.65);
+      display: grid;
+      gap: 6px;
+      font-size: 9px;
+    }
+
+    .info-label {
+      font-size: 8px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+
+    .info-main {
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 6px;
+    }
+
+    .info-pill {
+      padding: 6px 7px;
+      border-radius: 10px;
+      background-color: #020817;
+      border: 1px solid rgba(75,85,99,0.9);
+      display: grid;
+      gap: 1px;
+      font-size: 8px;
+    }
+
+    .info-pill strong {
+      color: var(--accent-alt);
+      font-weight: 500;
+    }
+
+    .map-hint {
+      margin-top: 4px;
+      font-size: 8px;
+      color: var(--muted);
+    }
+
+    /* Testimonials */
+    .testimonials {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 10px;
+      font-size: 8px;
+    }
+
+    .testimonial-card {
+      padding: 9px;
+      border-radius: 14px;
+      background-color: var(--bg-soft);
+      border: 1px solid rgba(55,65,81,0.9);
+      box-shadow: 0 10px 26px rgba(0,0,0,0.6);
+      display: grid;
+      gap: 4px;
+    }
+
+    .testimonial-card .name {
+      font-size: 9px;
+      font-weight: 500;
+    }
+
+    .testimonial-card .stars {
+      color: #facc15;
+      font-size: 9px;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 30px;
+      padding: 16px 20px 20px;
+      border-top: 1px solid rgba(75,85,99,0.9);
+      background-color: #020817;
+      font-size: 8px;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Responsive */
+    @media (max-width: 840px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .services-grid {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+      }
+      .gallery-grid {
+        grid-template-columns: repeat(3, minmax(0,1fr));
+      }
+      .booking-wrapper {
+        grid-template-columns: 1fr;
+      }
+      .testimonials {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .services-grid {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+      }
+      .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+      }
+      .testimonials {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- NAV -->
+  <header>
+    <nav class="nav">
+      <div class="logo">
+        <span class="icon">R</span>
+        Radiance Studio
+      </div>
+      <div class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#booking">Book</a>
+        <a href="#contact">Contact</a>
+        <button class="btn" onclick="scrollToBooking()">
+          Book Now
+          <span class="chevron">↗</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <div class="hero-label">
+        <span class="dot"></span>
+        Luxury hair, nails & beauty • By appointment only
+      </div>
+      <h1>Step into <span>Radiance</span> — your look, elevated.</h1>
+      <p>
+        Premium braids, silk presses, sew-ins, lashes & nails in a private, relaxing studio.
+        Same-day appointments when available. Secure your spot in seconds.
+      </p>
+      <div class="hero-cta">
+        <button class="btn" onclick="scrollToBooking()">
+          Book an Appointment
+          <span class="chevron">✺</span>
+        </button>
+        <button class="btn-outline" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">
+          View Services & Pricing
+        </button>
+      </div>
+      <div class="hero-meta">
+        <span><strong>+500</strong> happy clients</span>
+        <span><strong>4.9★</strong> average rating</span>
+        <span>East/West side location • Free parking</span>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="floating-badge">
+        <span class="stars">★★★★★</span>
+        <span>“Neat, gentle & always on time.”</span>
+      </div>
+      <div class="hero-card">
+        <div>
+          <div class="hero-card-headline">Today’s Availability</div>
+          <div class="hero-card-sub">Limited slots. Lock in your style now.</div>
+          <div class="availability">
+            <span class="dot"></span>
+            Next opening: 3:30 PM — Knotless Braids / Silk Press / Quick Weave
+          </div>
+        </div>
+        <div class="mini-grid">
+          <div class="pill">
+            <span class="label">Most booked</span>
+            <span class="value">Knotless Braids</span>
+            <span>From $180 • 4 hrs</span>
+          </div>
+          <div class="pill">
+            <span class="label">Silk press</span>
+            <span class="value">Protective care</span>
+            <span>From $90 • 1.5 hrs</span>
+          </div>
+          <div class="pill">
+            <span class="label">Bundles & wigs</span>
+            <span class="value">Install + style</span>
+            <span>From $150</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <h2 class="section-title">Services & Pricing</h2>
+    <p class="section-subtitle">
+      Transparent pricing. A non-refundable deposit (applied to your total) is required to confirm all appointments.
+      Customize these to match your real menu.
+    </p>
+
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-title">Small Knotless Braids</div>
+        <div class="service-time">4.5–6 hrs • Hair included</div>
+        <p>Lightweight, natural-looking and long-lasting.</p>
+        <div class="service-price">From $220</div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-title">Medium Knotless Braids</div>
+        <div class="service-time">3.5–5 hrs • Hair included</div>
+        <p>Perfect balance of fullness, length & time.</p>
+        <div class="service-price">From $180</div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-title">Silk Press & Treatment</div>
+        <div class="service-time">1.5–2 hrs</div>
+        <p>Deep cleanse, steam treatment & sleek finish.</p>
+        <div class="service-price">From $90</div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-title">Sew-In / Quick Weave</div>
+        <div class="service-time">2.5–3 hrs</div>
+        <p>Flawless installs with leave-out or closure.</p>
+        <div class="service-price">From $150</div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-title">Frontal Wig Install</div>
+        <div class="service-time">2.5–3 hrs</div>
+        <p>Meltdown lace, custom pluck & style.</p>
+        <div class="service-price">From $170</div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-title">Lash Extensions</div>
+        <div class="service-time">Classic • Hybrid • Volume</div>
+        <p>Custom sets that fit your eye & lifestyle.</p>
+        <div class="service-price">From $80</div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-title">Nail Services</div>
+        <div class="service-time">Mani • Gel • Acrylic</div>
+        <p>Neat, detailed, long-lasting sets.</p>
+        <div class="service-price">From $45</div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-title">Kids Styles</div>
+        <div class="service-time">Ages 5–12</div>
+        <p>Gentle & patient styling for little queens.</p>
+        <div class="service-price">From $70</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <h2 class="section-title">Style Gallery</h2>
+    <p class="section-subtitle">
+      Replace these blocks with your real photos to showcase your work.
+    </p>
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <span class="tag">Boho Knotless</span>
+      </div>
+      <div class="gallery-item">
+        <span class="tag">Silk Press</span>
+      </div>
+      <div class="gallery-item">
+        <span class="tag">Frontal Install</span>
+      </div>
+      <div class="gallery-item">
+        <span class="tag">Loc Retwist</span>
+      </div>
+      <div class="gallery-item">
+        <span class="tag">Freestyle Nails</span>
+      </div>
+      <div class="gallery-item">
+        <span class="tag">Soft Glam</span>
+      </div>
+      <div class="gallery-item">
+        <span class="tag">Kids Braids</span>
+      </div>
+      <div class="gallery-item">
+        <span class="tag">Lashes</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section id="booking">
+    <h2 class="section-title">Book Your Appointment</h2>
+    <p class="section-subtitle">
+      Fill out the form below. You’ll receive a confirmation email/text once approved.
+      Connect this to your booking system (Fresha, GlossGenius, Square, etc.) or email.
+    </p>
+
+    <div class="booking-wrapper">
+      <div>
+        <form id="booking-form" onsubmit="handleBooking(event)">
+          <div class="form-row">
+            <div>
+              <label for="name">Full Name *</label>
+              <input type="text" id="name" name="name" required placeholder="Enter your name" />
+            </div>
+            <div>
+              <label for="phone">Phone Number *</label>
+              <input type="tel" id="phone" name="phone" required placeholder="(555) 123-4567" />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div>
+              <label for="email">Email (optional)</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" />
+            </div>
+            <div>
+              <label for="date">Preferred Date *</label>
+              <input type="date" id="date" name="date" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div>
+              <label for="time">Preferred Time *</label>
+              <input type="time" id="time" name="time" required />
+            </div>
+            <div>
+              <label for="service">Select Service *</label>
+              <select id="service" name="service" required>
+                <option value="">Choose an option</option>
+                <option>Small Knotless Braids</option>
+                <option>Medium Knotless Braids</option>
+                <option>Silk Press & Treatment</option>
+                <option>Sew-In / Quick Weave</option>
+                <option>Frontal Wig Install</option>
+                <option>Lash Extensions</option>
+                <option>Nail Services</option>
+                <option>Kids Styles</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="notes">Notes (hair type, length, inspo, etc.)</label>
+            <textarea id="notes" name="notes" placeholder="Tell us your desired style, length, color, and any important details."></textarea>
+          </div>
+
+          <button type="submit" class="submit-btn">
+            Submit Request
+            <span class="icon">➜</span>
+          </button>
+
+          <div class="booking-note">
+            By submitting, you agree to our late, no-show & deposit policies.
+          </div>
+          <div id="booking-message" class="booking-note"></div>
+        </form>
+      </div>
+
+      <div class="info-card" id="contact">
+        <div class="info-label">The Studio</div>
+        <div class="info-main">Radiance Studio — Beauty & Hair</div>
+        <div class="info-grid">
+          <div class="info-pill">
+            <strong>Location</strong>
+            <span>123 Salon Lane</span>
+            <span>Your City, ST</span>
+          </div>
+          <div class="info-pill">
+            <strong>Hours</strong>
+            <span>Mon–Fri: 9am – 7pm</span>
+            <span>Sat: 8am – 6pm</span>
+          </div>
+          <div class="info-pill">
+            <strong>Contact</strong>
+            <span>Text: (555) 123-4567</span>
+            <span>IG: @radiancestudio</span>
+          </div>
+          <div class="info-pill">
+            <strong>Policies</strong>
+            <span>Deposits required</span>
+            <span>10-min grace period</span>
+          </div>
+        </div>
+        <div class="map-hint">
+          Embed your Google Map or directions link here for easy navigation.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section>
+    <h2 class="section-title">Client Love</h2>
+    <p class="section-subtitle">Social proof builds trust. Update with real reviews.</p>
+    <div class="testimonials">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <div class="name">Briana J.</div>
+        <p>“Neatest braids I’ve ever had. She’s super gentle & fast. The studio is spotless.”</p>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <div class="name">Tasha M.</div>
+        <p>“My silk press lasted almost 3 weeks. She really cares about your real hair.”</p>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <div class="name">Jasmine K.</div>
+        <p>“Professional, on-time, beautiful work. Booking online was simple and clear.”</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div>© <span id="year"></span> Radiance Studio. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="#services">Services</a>
+        <a href="#booking">Book Now</a>
+        <a href="#contact">Contact</a>
+        <a href="#">Policies</a>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  // Smooth scroll to booking
+  function scrollToBooking() {
+    const el = document.getElementById('booking');
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // Basic fake submit for now
+  function handleBooking(e) {
+    e.preventDefault();
+    const msg = document.getElementById('booking-message');
+    msg.textContent = "Thank you! Your request has been received. We’ll text/email you to confirm.";
+    e.target.reset();
+  }
+
+  // Set year
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
